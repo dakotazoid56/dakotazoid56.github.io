@@ -1,381 +1,1025 @@
-<!DOCTYPE HTML>
-<!--
-	Solid State by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Dakota Barnes Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="icon" type="image/png" sizes="32x32" href="images/ocean-icon.png" />
-		<link rel="apple-touch-icon" href="images/ocean-icon.png" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dakota Barnes</title>
+<meta name="description" content="Dakota Barnes is a computer engineer building AI tools for chip design at ChipAgents.">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  /* Base reset */
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
 
-		<!-- Page Wrapper -->
-			<div id="page-wrapper">
+  /* Layout: a walk down the beach. Sun (sky + sea horizon hero) → sea-foam page for the timeline → shallow sunlit water holding the work cards → shoreline → dry sand for About and footer. Single light look by design. */
+  :root {
+    --page: #f6f9f9;
+    --surface: #ffffff;
+    --ink: #10242b;
+    --ink-2: #44585f;
+    --ink-3: #7f9399;
+    --rule: #d6e2e4;
+    --rule-2: #e6eeef;
+    --trace: #24383f;
+    --hi-fill: rgba(16, 36, 43, 0.05);
+    --accent: #0b7c7c;
+    --accent-fill: rgba(11, 124, 124, 0.11);
+    --sky-top: #cfe6ef;
+    --sky-low: #fdf3e2;
+    --water: #2f7fae;
+    --water-light: #8fcfcc;
+    --water-pale: #e2efee;
+    --water-pale-2: #d3e7e5;
+    --sand: #ece7de;
+    --sand-ink: #24221d;
+    --sand-ink-2: #6a6458;
+    --sand-rule: #d9d1c3;
+    --font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+    --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+    color-scheme: light;
+  }
 
-				<!-- Header -->
-					<header id="header" class="alt">
-						<h1><a href="index.html">Dakota Barnes</a></h1>
-						<!--
-						<nav>
-							<a href="#menu">Menu</a>
-						</nav>
-						-->
-					</header>
+  * { box-sizing: border-box; }
+  body { background: linear-gradient(to bottom, #cfe1ea 0%, #e6eff1 100%) fixed; color: var(--ink); font: 400 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .frame { max-width: 1240px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+  .label { font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  canvas.fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-				<!-- Menu -->
-					<nav id="menu">
-						<div class="inner">
-							<h2>Menu</h2>
-							<ul class="links">
-							<!--
-								<li><a href="index.html">Home</a></li>
-								<li><a href="generic.html">Generic</a></li>
-								<li><a href="elements.html">Elements</a></li>
-							-->
-							</ul>
-							<a href="#" class="close">Close</a>
-						</div>
-					</nav>
+  /* ---------- Sun: sky and horizon ---------- */
+  .sun { position: relative; min-height: clamp(560px, 82vh, 760px); display: flex; }
+  .sun > .frame { position: relative; z-index: 1; flex: 1; width: 100%; display: flex; flex-direction: column; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+  .me { display: flex; align-items: center; gap: 10px; font-weight: 500; text-decoration: none; }
+  .me img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--ink-2); }
+  .nav ul a { text-decoration: none; }
+  .nav ul a:hover { color: var(--ink); }
+  .intro { padding-block: clamp(48px, 9vw, 104px) 0; display: grid; gap: 20px; max-width: 640px; }
+  .intro h1 { margin: 0; font: 500 clamp(44px, 7vw, 84px)/0.98 var(--font-body); letter-spacing: -0.045em; }
+  .intro p { margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+  .intro p strong { color: var(--ink); font-weight: 500; }
+  .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 999px; font: 500 14px var(--font-body); text-decoration: none; color: var(--ink); background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(16, 36, 43, 0.12); backdrop-filter: blur(6px); }
+  .btn:hover { background: rgba(255, 255, 255, 0.85); }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.primary:hover { background: #1d3a43; }
 
-				<!-- Banner -->
-					
-					<section id="banner">
-						<div class="inner">
-							<div class="social-icons">
-								<a href="https://www.linkedin.com/in/dakotabarnes" target="_blank" aria-label="LinkedIn">
-									<span class="icon brands fa-linkedin"></span>
-								</a>
-								<a href="https://x.com/dakota_barnes56" target="_blank" aria-label="X">
-									<span class="icon brands fa-twitter"></span>
-								</a>
-								<a href="https://scholar.google.com/citations?user=3WJobncAAAAJ&amp;hl=en" target="_blank" aria-label="Google Scholar">
-									<span class="icon solid fa-graduation-cap"></span>
-								</a>
-								<a href="https://github.com/dakotazoid56" target="_blank" aria-label="GitHub">
-									<span class="icon brands fa-github"></span>
-								</a>
-							</div>
-							<h2>Dakota Barnes</h2>
-							<p>Computer Engineer</p>
-						</div>
-					</section>
+  /* ---------- Wave to waveform ---------- */
+  .pun { position: relative; height: 64px; margin-bottom: 18px; }
+  .pun canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pun-labels { position: absolute; left: 0; right: 0; bottom: -4px; display: flex; justify-content: space-between; }
+  .pun span { font: 400 11px var(--font-mono); letter-spacing: 0.08em; color: var(--ink-3); }
 
-				<!-- Wrapper -->
-					<section id="wrapper">
+  /* ---------- Ocean backdrop and glass panels ---------- */
+  canvas.ocean { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+  header.sun, main { position: relative; z-index: 1; }
+  .panel {
+    background: rgba(255, 255, 255, 0.74);
+    -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1);
+    border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 16px;
+    padding: clamp(20px, 3vw, 36px);
+    box-shadow: 0 18px 50px -30px rgba(8, 40, 64, 0.35);
+  }
+  .beach { position: relative; margin-top: clamp(140px, 18vw, 220px); padding-top: 24px; background: none !important; }
 
-						<!-- One -->
-							<section id="one" class="wrapper spotlight style1">
-								<div class="inner">
-									<a href="#" class="image"><img src="images/Dakota8.jpg" alt="" /></a>
-									<div class="content">
-										<h2 class="major">About Me</h2>
-										<p>San Diego native studying Computer Engineering at UC Santa Barbara. My undergraduate foundation spanned core courses in circuits, computer architecture, and algorithms. I now focus my combined B.S./M.S. on embedded systems, hardware design, and building AI/ML agents with research and industry experience across Seek Thermal, General Atomics, UCSB Marine Science Institute, UCSB NLP Group, and the Barcelona Supercomputing Center. I have a passion for learning and solving problems.</p>
-										<a href="images/RollingResume_10_19_25.pdf" target="_blank" class="special">View Resume</a>
+  /* ---------- Section heads ---------- */
+  .sec { padding-block: clamp(48px, 7vw, 88px) 0; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; padding-bottom: 16px; }
+  .sec-head h2 { margin: 0; font: 500 clamp(24px, 3vw, 32px)/1.15 var(--font-body); letter-spacing: -0.02em; }
 
-									</div>
-								</div>
-							</section>
+  /* ---------- Timeline (figure) ---------- */
+  .fig { margin: 0; display: grid; gap: 14px; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font: 400 12.5px var(--font-mono); }
+  .ctl button { font: inherit; color: var(--ink-2); background: none; border: 0; border-radius: 6px; padding: 6px 9px; cursor: pointer; min-height: 30px; }
+  .ctl button:hover { color: var(--ink); background: var(--rule-2); }
+  .ctl button[aria-pressed="true"] { color: var(--accent); }
+  .ctl .div { width: 1px; height: 16px; background: var(--rule); margin: 0 6px; }
+  .viewer { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(16, 36, 43, 0.04); }
+  .vbody { display: flex; min-width: 0; }
+  .names { flex: 0 0 232px; border-right: 1px solid var(--rule); font: 400 12px var(--font-mono); }
+  .names .head, .names .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; }
+  .names .head { height: 30px; border-bottom: 1px solid var(--rule); }
+  .names .row { height: 28px; cursor: pointer; user-select: none; color: var(--ink-2); }
+  .names .row:hover { background: var(--rule-2); color: var(--ink); }
+  .names .row.selected { color: var(--accent); background: var(--accent-fill); }
+  .row.child .nm { padding-left: 14px; }
+  .row.group { color: var(--ink-3); }
+  .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .nm.wrap { white-space: normal; font-size: 10.5px; line-height: 12px; }
+  .caret { display: inline-block; width: 12px; transition: transform .15s; }
+  .row.collapsed .caret { transform: rotate(-90deg); }
+  .val { flex: none; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .val.hi { color: var(--ink); }
+  .row.selected .val { color: var(--accent); }
+  .waves { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; cursor: crosshair; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .waves svg { display: block; }
+  .ruler-line { stroke: var(--rule); }
+  .tick { stroke: var(--ink-3); }
+  .tick.minor { stroke: var(--rule); }
+  .yr { fill: var(--ink-3); font: 400 11px var(--font-mono); }
+  .grid { stroke: var(--rule-2); }
+  .rowsel { fill: var(--accent-fill); }
+  .future { fill: url(#hatch); }
+  .hatch-line { stroke: var(--rule); stroke-width: 1; }
+  .w { fill: none; stroke: var(--trace); stroke-width: 1.25; stroke-linejoin: round; }
+  .w.sel { stroke: var(--accent); stroke-width: 1.6; }
+  .w.faint { stroke: var(--ink-3); stroke-width: 1; }
+  .hf { fill: var(--hi-fill); }
+  .hf.sel { fill: var(--accent-fill); }
+  .z { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 3; }
+  .lbl { fill: var(--ink); font: 400 10.5px var(--font-mono); pointer-events: none; }
+  .lbl.sel { fill: var(--accent); }
+  .dot { fill: var(--trace); }
+  .dot.sel { fill: var(--accent); }
+  .now { stroke: var(--ink-3); stroke-dasharray: 2 3; }
+  .cur-line { stroke: var(--accent); stroke-width: 1.25; }
+  .cur-tag { fill: var(--accent); }
+  .cur-txt { fill: #fff; font: 500 10.5px var(--font-mono); }
+  .readout { display: grid; grid-template-columns: 240px 1fr; gap: 8px 32px; padding-top: 6px; }
+  .readout .when { display: grid; gap: 4px; align-content: start; }
+  .readout .month { font: 500 32px/1.1 var(--font-body); letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .readout .focus { font: 400 12.5px var(--font-mono); color: var(--ink-3); }
+  .readout .focus b { font-weight: 400; color: var(--ink-2); }
+  .active { list-style: none; margin: 0; padding: 0; min-width: 0; }
+  .active li { display: grid; grid-template-columns: 150px 1fr auto; gap: 4px 20px; padding: 11px 0; border-top: 1px solid var(--rule); align-items: baseline; }
+  .active li:last-child { border-bottom: 1px solid var(--rule); }
+  .active .sig { font: 400 12px var(--font-mono); color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .active li.sel .sig { color: var(--accent); }
+  .active .what { min-width: 0; }
+  .active .what strong { font-weight: 500; }
+  .active .what span { color: var(--ink-2); }
+  .active .what p { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+  .active .dates { font: 400 12px var(--font-mono); color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fig figcaption { font-size: 13.5px; color: var(--ink-3); }
 
-						<!-- Two 		Experience (Include Logo From 3 Different Companies, that when clicked will direct to their website)
-							<section id="two" class="wrapper alt style1">
-								<div class="inner">
-									<a href="#" class="image"><img src="images/Seek_Thermal_Logo.jpg" alt="" /></a>
-									<div class="content">
-										<h2 class="major">Tempus adipiscing</h2>
-										<p>Lorem ipsum dolor sit amet, etiam lorem adipiscing elit. Cras turpis ante, nullam sit amet turpis non, sollicitudin posuere urna. Mauris id tellus arcu. Nunc vehicula id nulla dignissim dapibus. Nullam ultrices, neque et faucibus viverra, ex nulla cursus.</p>
-										<a href="#" class="special">Learn more</a>
-									</div>
-								</div>
-							</section> -->
-							<!-- Experience Section -->
-							<section id="two" class="wrapper alt style1">
-								<div class="inner">
-									<h2 class="major">Experience</h2>
-									<div class="company-container">
+  /* ---------- Water: work cards over shallow sunlit water ---------- */
+  .water {
+    position: relative; overflow: hidden; margin-top: clamp(64px, 9vw, 112px);
+    background: linear-gradient(to bottom, var(--water-pale) 0%, var(--water-pale-2) 100%);
+  }
+  .water::before, .water::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+  .water::before { top: 0; height: 140px; background: linear-gradient(to bottom, var(--page), rgba(246, 249, 249, 0)); }
+  .water::after { bottom: 0; height: 180px; background: linear-gradient(to bottom, rgba(236, 231, 222, 0), var(--sand)); }
+  .water > .frame { position: relative; z-index: 2; padding-block: 112px 176px; }
+  .water .sec-head .label { color: var(--ink-2); }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+  .tile { background: var(--surface); border: 1px solid rgba(16, 36, 43, 0.08); border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; box-shadow: 0 1px 2px rgba(16, 36, 43, 0.05); transition: border-color .2s ease, box-shadow .2s ease; }
+  .tile:hover { border-color: rgba(16, 36, 43, 0.18); box-shadow: 0 6px 20px -10px rgba(16, 36, 43, 0.25); }
+  .tile .shot { aspect-ratio: 16 / 10; overflow: hidden; background: var(--rule-2); max-width: 100%; }
+  .tile .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile .txt { padding: 16px 18px 20px; display: grid; gap: 4px; align-content: start; }
+  .tile .ctx { font: 400 11.5px var(--font-mono); color: var(--ink-3); }
+  .tile h3 { margin: 4px 0 0; font: 500 18px/1.3 var(--font-body); letter-spacing: -0.01em; }
+  .tile p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+  .tile .links { display: flex; gap: 14px; margin-top: 10px; font: 400 12.5px var(--font-mono); color: var(--ink-2); }
 
-										<!-- ChipAgents -->
-										<div class="company-logo">
-											<a href="https://chipagents.ai/">
-												<img src="images/ChipAgents-logo.png" alt="ChipAgents Logo" style="height: 150px;" />
-											</a>
-											<ul>
-												<a href="https://chipagents.ai/" class="special">Learn more</a>
-											</ul>
-										</div>
+  /* ---------- Beach: dry sand ---------- */
+  .beach {
+    color: var(--sand-ink); background-color: var(--sand);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .33 0 0 0 0 .25 0 0 0 .28 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .beach .sec { padding-block: 24px 0; }
+  .beach .label { color: var(--sand-ink-2); }
+  .about { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .about img { width: 100%; max-width: 220px; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+  .about .big { margin: 0 0 12px; font: 500 clamp(22px, 2.6vw, 30px)/1.25 var(--font-body); letter-spacing: -0.02em; max-width: 26ch; text-wrap: balance; }
+  .about p { margin: 0; max-width: 58ch; color: var(--sand-ink-2); }
+  .hobbies { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0 0; padding: 0; max-width: 620px; }
+  .hobbies li { font: 500 14px/1 var(--font-body); padding: 8px 13px; border-radius: 999px; color: var(--sand-ink); background: rgba(255, 255, 255, 0.5); border: 1px solid var(--sand-rule); }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 22px 0 0; font: 400 13px var(--font-mono); }
+  .facts dt { color: var(--sand-ink-2); opacity: 0.8; }
+  .facts dd { margin: 0; color: var(--sand-ink); }
+  footer { margin-top: clamp(64px, 9vw, 104px); }
+  footer .frame { padding-block: 0 40px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--sand-rule); padding-top: 18px; font: 400 12.5px var(--font-mono); color: var(--sand-ink-2); }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .sign { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .sign svg { display: block; max-width: 100%; height: auto; }
+  .sign svg path { fill: none; stroke: var(--sand-ink); stroke-width: 1.25; }
 
-										<!-- BSC Group -->
-										<div class="company-logo">
-											<a href="https://www.bsc.es/">
-												<img src="images/BSC_Logo.jpeg" alt="Barcelona Super Computing Center Logo" style="height: 150px;" />
-											</a>
-											<ul>
-												<a href="https://www.bsc.es/" class="special">Learn more</a>
-											</ul>
-										</div>
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 680px) {
+    .nav ul { gap: 14px; }
+    .nav ul .opt { display: none; }
+    .intro p { font-size: 16.5px; }
+    .readout { grid-template-columns: 1fr; }
+    .active li { grid-template-columns: 1fr auto; }
+    .active .sig { grid-column: 1 / -1; }
+    .tiles { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .about img { max-width: 132px; }
+    .names { flex-basis: 116px; font-size: 11px; }
+    .names .row, .names .head { padding: 0 8px; }
+    .val, .names .head .vh { display: none; }
+    .nm.wrap { white-space: nowrap; font-size: inherit; line-height: inherit; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret, .tile { transition: none; }
+  }
+</style>
+</head>
+<body>
+<canvas class="ocean" id="sunsea" aria-hidden="true"></canvas>
+<header class="sun" id="top">
+  <div class="frame">
+    <nav class="nav" aria-label="Main">
+      <a class="me" href="#top"><img src="img/avatar.jpg" alt="" width="28" height="28">Dakota Barnes</a>
+      <ul>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#work">Work</a></li>
+        <li class="opt"><a href="#about">About</a></li>
+        <li><a href="images/RollingResume_10_19_25.pdf">Resume</a></li>
+      </ul>
+    </nav>
+    <div class="intro">
+      <h1>Dakota Barnes</h1>
+      <p>I’m a computer engineer who enjoys working where hardware and software meet. I have a passion for learning and solving problems. Currently, I’m a researcher developing AI tools for chip design at <strong>ChipAgents</strong>.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">Selected work</a>
+        <a class="btn" href="https://www.linkedin.com/in/dakotabarnes">LinkedIn</a>
+        <a class="btn" href="https://github.com/dakotazoid56">GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
 
-										<!-- NLP Group -->
-										<div class="company-logo">
-											<a href="http://nlp.cs.ucsb.edu/">
-												<img src="images/NLP_logo.jpg" alt="Natuaral Language Processing Lab Logo" style="height: 150px;" />
-											</a>
-											<ul>
-												<a href="http://nlp.cs.ucsb.edu/" class="special">Learn more</a>
-											</ul>
-										</div>
-										<!-- General Atomics -->
-										<div class="company-logo">
-											<a href="https://www.ga.com/">
-												<img src="images/general-atomics-logo.png" alt="General Atomics Logo" style="height: 150px;" />
-											</a>
-											<ul>
-												<a href="https://www.ga.com/" class="special">Learn more</a>
-											</ul>
-										</div>
-										<!-- Seek Thermal -->
-										<div class="company-logo">
-											<a href="https://www.thermal.com/">
-												<img src="images/Seek_Thermal_Logo3.png" alt="Seek Thermal Logo" style="height: 150px;" />
-											</a>
-											<ul>
-												<a href="https://www.thermal.com/" class="special">Learn more</a>
-											</ul>
-										</div>
+<main>
+  <section class="sec frame" id="timeline">
+    <div class="panel">
+    <div class="pun" aria-hidden="true">
+      <canvas id="pun"></canvas>
+      <div class="pun-labels"><span>wave</span><span>waveform</span></div>
+    </div>
+    <figure class="fig" aria-label="Career timeline as a waveform">
+      <div class="sec-head">
+        <h2>Timeline</h2>
+        <div class="ctl" role="toolbar" aria-label="Waveform controls">
+          <span class="label" style="margin-right:10px">dakota_barnes.vcd</span>
+          <button id="run" type="button" aria-pressed="false">▶ play</button>
+          <span class="div"></span>
+          <button id="prev" type="button" title="Previous change (←)" aria-label="Previous change">⇤</button>
+          <button id="next" type="button" title="Next change (→)" aria-label="Next change">⇥</button>
+          <span class="div"></span>
+          <button id="zout" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+          <button id="zfit" type="button" title="Zoom to fit">fit</button>
+          <button id="zin" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <div class="viewer" id="viewer" tabindex="0" aria-label="Waveform viewer. Left and right arrows jump between changes; Shift with arrows steps one month.">
+        <div class="vbody">
+          <div class="names" id="names"></div>
+          <div class="waves" id="waves"></div>
+        </div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div class="when">
+          <span class="month" id="month">—</span>
+          <span class="focus" id="focus"></span>
+        </div>
+        <ul class="active" id="active"></ul>
+      </div>
+      <figcaption>Drag the cursor or press play to step through the years.</figcaption>
+    </figure>
+    </div>
+  </section>
 
-										<!-- MSI -->
-										<div class="company-logo">
-											<a href="https://msi.ucsb.edu/">
-												<img src="images/MSI_logo.jpeg" alt="MSI Logo" style="height: 150px;" />
-											</a>
-											<ul>
-												<a href="https://labs.eemb.ucsb.edu/oakley/todd/" class="special">Learn more</a>
-											</ul>
-										</div>
-										<!-- ShipHawk -->
-										<div class="company-logo">
-											<a href="https://shiphawk.com/">
-												<img src="images/ShipHawk_Logo4.png" alt="ShipHawk Logo" style="height: 150px" />
-											</a>
-											<ul>
-											<a href="https://shiphawk.com/" class="special">Learn more</a>
-											</ul>
-										</div>
-										
-									</div>
-								</div>
-							</section>
-							
+  <section class="sec frame" id="work">
+    <div class="panel">
+      <div class="sec-head">
+        <h2>Selected work</h2>
+        <span class="label">12 projects</span>
+      </div>
+      <ul class="tiles">
+        <li class="tile">
+          <div class="shot"><img src="img/dac.jpg" alt="Dakota Barnes presenting on stage at DAC 2026" loading="lazy" style="object-position: center 30%"></div>
+          <div class="txt">
+            <span class="ctx">DAC 2026 · ChipAgents</span>
+            <h3>AI agent-driven timing closure</h3>
+            <p>My DAC 2026 talk on using AI agents to drive chip designs to timing closure.</p>
+            <div class="links"><a href="https://youtu.be/uWpIDa6Y3GA?t=0">talk ↗</a><a href="https://chipagents.ai/blogs/ai-agent-driven-timing-closure">blog ↗</a></div>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/portle.jpg" alt="poRTLe dashboard showing agent benchmark results as a heatmap" loading="lazy" style="object-position: left top"></div>
+          <div class="txt">
+            <span class="ctx">Barcelona Supercomputing Center</span>
+            <h3>poRTLe</h3>
+            <p>A benchmarking platform for AI agents on RTL design.</p>
+            <div class="links"><a href="https://github.com/HPAI-BSC/poRTLe">code ↗</a></div>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/bias.jpg" alt="World map colored by how LLM answers on immigration shift with each country's language" loading="lazy"></div>
+          <div class="txt">
+            <span class="ctx">EACL 2027 · UCSB NLP Group</span>
+            <h3>Clash of Languages</h3>
+            <p>LLMs’ political neutrality shifts with the prompting language, about 5× more than with the choice of model.</p>
+            <div class="links"><a href="https://arxiv.org/abs/2611.40375">paper ↗</a></div>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/catan.jpg" alt="Agents of Change paper header with a Catan board diagram" loading="lazy" style="object-position: center top"></div>
+          <div class="txt">
+            <span class="ctx">UCSB NLP Group</span>
+            <h3>Agents of Change</h3>
+            <p>LLM agents that rewrite their own code to play Catan better.</p>
+            <div class="links"><a href="https://nbelle1.github.io/agents-of-change/">project ↗</a></div>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/gauchosat.jpg" alt="The GauchoSat team testing a handheld Yagi antenna" loading="lazy" style="object-position: center 30%"></div>
+          <div class="txt">
+            <span class="ctx">Capstone · Angstrom Designs</span>
+            <h3>GauchoSat</h3>
+            <p>A 1U CubeSat and ground station, with a hand-built Yagi antenna.</p>
+            <div class="links"><a href="https://web.ece.ucsb.edu/~yoga/capstone/projects/2025">capstone ↗</a></div>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/smalle.jpg" alt="Two SMALLE underwater camera housings on a lab bench" loading="lazy"></div>
+          <div class="txt">
+            <span class="ctx">Oakley Lab · UCSB</span>
+            <h3>SMALLE</h3>
+            <p>An underwater camera for filming bioluminescent ostracods.</p>
+            <div class="links"><a href="https://labs.eemb.ucsb.edu/oakley/todd/">lab ↗</a></div>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/encrypted.jpg" alt="Plot from the encrypted video fingerprinting classifier" loading="lazy"></div>
+          <div class="txt">
+            <span class="ctx">UCSB · Machine learning</span>
+            <h3>Encrypted video fingerprinting</h3>
+            <p>A neural network that identifies encrypted video streams from network captures.</p>
+            <div class="links"><a href="https://github.com/dakotazoid56/Encrypted-Video-FingerPrinting">code</a></div>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/trail.jpg" alt="Bike trail grade monitor prototype on an FPGA board" loading="lazy"></div>
+          <div class="txt">
+            <span class="ctx">UCSB · Embedded systems</span>
+            <h3>Bike trail grade monitor</h3>
+            <p>A mountain bike trail grade monitor built on a Nexys A7 FPGA.</p>
+            <div class="links"><a href="https://drive.google.com/file/d/1WUrNyxF-EHhx67jAKYtJSioZ8BoGhNDv/view?usp=drive_link">writeup ↗</a></div>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/tiefighter.jpg" alt="Blender model and finished wooden TIE fighter stage" loading="lazy"></div>
+          <div class="txt">
+            <span class="ctx">Stage build</span>
+            <h3>TIE fighter stage</h3>
+            <p>An 18-foot-wide, 12-foot-tall wooden stage, modeled in Blender first.</p>
+            <div class="links"><a href="https://www.linkedin.com/posts/dakotabarnes_stage-engineering-project-activity-7040228415127388160-YjdG">post ↗</a></div>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/led.jpg" alt="LED matrix panel showing a colorful image" loading="lazy"></div>
+          <div class="txt">
+            <span class="ctx">Hackathon</span>
+            <h3>LED display</h3>
+            <p>A soldered LED matrix on a Raspberry Pi that plays back any video, GIF or image.</p>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/stm32.jpg" alt="STM32 Nucleo board wired to a stepper motor and sensors" loading="lazy"></div>
+          <div class="txt">
+            <span class="ctx">Embedded</span>
+            <h3>Microcontroller aperture</h3>
+            <p>An STM32 board driving Bluetooth, a stepper motor and sensors over UART, SPI, I2C and DMA.</p>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="shot"><img src="img/thunderbird.jpg" alt="FPGA board lighting Thunderbird-style taillight LEDs" loading="lazy"></div>
+          <div class="txt">
+            <span class="ctx">FPGA · Verilog</span>
+            <h3>Thunderbird taillights</h3>
+            <p>Thunderbird brake, turn and hazard light sequences in Verilog on an FPGA.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-						
-						
-						<!-- Three 		Skills/Languages (Inlucde many different logos for all the programming languages I am familiar with) -->
-							<section id="three" class="wrapper spotlight style3">
-								<div class="inner">
-									<!-- <a href="#" class="image"><img src="images/coding_icon.jpeg" alt="" /></a> -->
-									<div class="content">
-										<h2 class="major">Highlights</h2>
-										<div class="achievement-grid">
-											<div class="achievement-column">
-												<!-- <div class="achievement-group">
-													<h3>Awards</h3>
-													<ul class="alt">
-														<li><strong>May 2025 - Inspired the Expedition Aya 2025 Bronze*</strong><br />Cohere Labs</li>
-													</ul>
-												</div> -->
-												<div class="achievement-group">
-													<h3>Scholarships</h3>
-													<ul class="alt">
-														<li><strong>Mar 2025 - Harold Frank Scholarship</strong><br />UCSB Department of Technology Management</li>
-													</ul>
-												</div>
-											</div>
-											<div class="achievement-column">
-												<div class="achievement-group">
-													<h3>Certificates</h3>
-													<ul class="alt">
-														<li><strong>Jun 2025 - Honors Scholar</strong><br />UCSB College of Engineering</li>
-														<li><strong>Apr 2025 - Technology Management Certificate</strong><br />UCSB Technology Management Program</li>
-														<li><strong>Apr 2025 - Amateur Radio Technician Class License (KO6IXJ)</strong><br />Federal Communications Commission</li>
-														<li><strong>Jun 2021 - Engineering Academy</strong><br />Poway High School</li>
-													</ul>
-												</div>
-											</div>
-											<div class="achievement-column">
-												<div class="achievement-group">
-													<h3>Volunteering</h3>
-													<ul class="alt">
-														<li><strong>Jan 2025 - Mar 2025 - STEAM Volunteer</strong><br />Brandon Elementary, Goleta</li>
-													</ul>
-												</div>
-												<div class="achievement-group">
-													<h3>Societies</h3>
-													<ul class="alt">
-														<li><strong>Mar 2022 - Jun 2025 - Sigma Pi</strong><br />UC Santa Barbara</li>
-													</ul>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</section>
+  <div class="beach">
+    <section class="sec frame" id="about">
+      <div class="sec-head"><h2>About</h2></div>
+      <div class="about">
+        <img src="img/dakota.jpg" alt="Portrait of Dakota Barnes" width="220" height="220" loading="lazy">
+        <div>
+          <p class="big">I grew up in San Diego and studied Computer Engineering at UC Santa Barbara.</p>
+          <span class="label">Off the clock</span>
+          <ul class="hobbies">
+            <li>BJJ</li><li>Kiteboarding</li><li>Snowboarding</li><li>Fishing</li><li>Beach volleyball</li><li>Scuba diving</li><li>Surfing</li>
+          </ul>
+          <dl class="facts">
+            <dt>languages</dt><dd>English, Spanish</dd>
+            <dt>callsign</dt><dd>KO6IXJ</dd>
+            <dt>elsewhere</dt><dd><a href="https://github.com/dakotazoid56">GitHub</a> · <a href="https://www.linkedin.com/in/dakotabarnes">LinkedIn</a></dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="frame">
+        <div class="foot">
+          <div class="sign">
+            <svg id="morse" height="22" aria-hidden="true"></svg>
+            <span>KO6IXJ · 73</span>
+          </div>
+          <div class="foot-links">
+            <a href="https://www.linkedin.com/in/dakotabarnes">LinkedIn</a>
+            <a href="https://github.com/dakotazoid56">GitHub</a>
+            <a href="images/RollingResume_10_19_25.pdf">Resume</a>
+            <span>© 2026</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</main>
 
-						<!-- Four -->
-							<section id="four" class="wrapper alt style1">
-								<div class="inner">
-									<h2 class="major">Projects</h2>
-									<p>Here are some projects I have created in my free time, as well as in classes</p>
-									<section class="features">
-										<article>
-											<a href="#" class="image"><img src="images/TripletSTDP_Image.png" alt="" /></a>
-											<h3 class="major">Triplet STDP Spiking Neural Network</h3>
-											<p>Implemented a two-layer spiking neural network with triplet STDP learning in Verilog, demonstrating improved classification over pair-based STDP on low-frequency and burst spike patterns. Evaluated four hardware optimizations via ASIC synthesis on SkyWater 130 nm, quantifying area, power, and timing trade-offs.</p>
-											<a href="images/TripletSTDP_Paper.pdf" target="_blank" class="special">Paper</a>
-											<a href="images/TripletSTDP_Slides.pdf" target="_blank" class="special">Slides</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/VisionAgent_Image.png" alt="" /></a>
-											<h3 class="major">VisionAgent - Fine-Grained Image Editing</h3>
-											<p>An LLM-powered coding agent with classical computer vision tools for precise image editing. VisionAgent uses object detection and segmentation to perform localized edits like recoloring, resizing, and moving while preserving background integrity, outperforming GPT-Image-1, Gemini, and Flux-Kontext on our 27-task benchmark.</p>
-											<a href="images/VisionAgent_Paper.pdf" target="_blank" class="special">Paper</a>
-											<a href="images/VisionAgent_Slides.pdf" target="_blank" class="special">Slides</a>
-										</article>
-										<article>
-											<a href="https://portle.hpai.bsc.es/" class="image"><img src="images/poRTLe-demo.png" alt="" /></a>
-											<h3 class="major">poRTLe - Barcelona Supercomputing Center</h3>
-											<p>During a 3 month internship at BSC, we created poRTLe, a unified platform for benchmarking AI agents for RTL design. We also developed a high performing agent for the NVIDIA Comprehensive Verilog Design Problems (CVDP) benchmark.</p>
-											<a href="https://github.com/HPAI-BSC/poRTLe" class="special">GitHub</a>
-											<a href="https://portle.hpai.bsc.es/" class="special">Live Demo</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/Catan_Paper.png" alt="" /></a>
-											<h3 class="major">Agents of Change Catan Paper - UCSB NLP Group</h3>
-											<p>We introduce a multi-agent framework where LLMs autonomously improve Catan gameplay by iteratively rewriting their own prompts and code, showcasing their potential as self-refining strategic planners and agent designers.</p>
-											<a href="https://nbelle1.github.io/agents-of-change/" class="special">Learn more</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/GauchoSat.png" alt="" /></a>
-											<h3 class="major">GauchoSat - UCSB Capstone with Angstrom Designs</h3>
-											<p>Developed Cubesat and ground station with DIY Yagi Antenna with Angstrom Designs for space solar cell testing</p>
-											<a href="https://web.ece.ucsb.edu/~yoga/capstone/projects/2025" class="special">Learn more</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/PoliticalBias.png" alt="" /></a>
-											<h3 class="major">Multi-Lingual LLM Political Bias</h3>
-											<p>Measured language specific political bias across llm models, languages, and controversial political topics. This was direct inspiration for the project that achieved bronze in Cohere Labs Expedition Aya 2025.</p>
-											<a href="images/llm_bias.pdf" target="_blank" class="special">Learn More</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/TrailGradeMonitor.png" alt="" /></a>
-											<h3 class="major">Bike Trail Grade Monitor</h3>
-											<p>For our embedded systens final project, we developed a mountain bike trail grade monitor prototype with a NEXYS A7 FPGA using Vitus and Vivado.</p>
-											<a href="https://drive.google.com/file/d/1WUrNyxF-EHhx67jAKYtJSioZ8BoGhNDv/view?usp=drive_link" class="special">Learn more</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/SMALLE.png" alt="" /></a>
-											<h3 class="major">SMALLE - Oakley Lab</h3>
-											<p>Repaired and constructed the watertight camera systems 'SMALLE' for the Oakley lab to film underwater bioluminescent ostracods.</p>
-											<a href="https://labs.eemb.ucsb.edu/oakley/todd/" class="special">Learn more</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/EncryptedVideoPlot.png" alt="" /></a>
-											<h3 class="major">Encrypted Video FingerPrinting</h3>
-											<p>Neural Network and Machine Learning Classifier model built from UCSB Pinot video stream captures to identify Encrypted Videos</p>
-											<a href="https://github.com/dakotazoid56/Encrypted-Video-FingerPrinting" class="special">Learn more</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/MicroController Aperature.png" alt="" /></a>
-											<h3 class="major">MicroController Aperature</h3>
-											<p>STM32L476RG-Nucleo Microcontroller connected to Bluetooth HC-05, Stepper Motor, Temperature, and Accelerometer peripherals using UART, SPI, I2C, and DMA. </p>
-											<!-- <a href="https://uqueue.live/" class="special">Learn more</a> -->
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/LedDisplay.png" alt="" /></a>
-											<h3 class="major">LED Display</h3>
-											<p>LED matrix display that was soldered then programmed with Raspberry Pi for a Hackathon that can ingest any video, GIF, or image and play it back in vibrant color across the panel.</p>
-										</article>
-																				<article>
-											<a href="#" class="image"><img src="images/UqueueHome.png" alt="" /></a>
-											<h3 class="major">Uqueue</h3>
-											<p>Google Cloud website and database for music queueing for multiple people, and upvoting.</p>
-											<!-- <a href="https://uqueue.live/" class="special">Learn more</a> -->
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/TieFighterComp.png" alt="" /></a>
-											<h3 class="major">Tie Fighter</h3>
-											<p>Tie Fighter stage 18ft wide, 12ft tall, built from wood and modeled in Blender</p>
-											<a href="https://www.linkedin.com/posts/dakotabarnes_stage-engineering-project-activity-7040228415127388160-YjdG?utm_source=share&utm_medium=member_desktop" class="special">Learn more</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/ThunderbirdFPGA.png" alt="" /></a>
-											<h3 class="major">ThunderBird Tailights</h3>
-											<p>Encoded FPGA with Verilog to display LED's with Thunderbird brake, go, turn, and hazards signals</p>
-											<!-- <a href="#" class="special">Learn more</a> -->
-										</article>
-									</section>
-									<!--
-									<ul class="actions">
-										<li><a href="#" class="button">Browse All</a></li>
-									</ul>
-									-->
-								</div>
-							</section>
-						
+<script>
+/* ---------- WebGL: sun over the sea, and sunlit shallows ---------- */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COMMON = `
+    precision highp float;
+    uniform vec2 uRes; uniform float uTime; uniform float uPx; uniform float uScroll;
+    float hash(vec2 p){ p = fract(p*vec2(127.1,311.7)); p += dot(p, p+34.23); return fract(p.x*p.y); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.0-2.0*f);
+      return mix(mix(hash(i), hash(i+vec2(1.,0.)), u.x), mix(hash(i+vec2(0.,1.)), hash(i+vec2(1.,1.)), u.x), u.y); }
+    float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*noise(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return v; }
+  `;
+  // One scene attached to the page. The hero is a view to the horizon with the sun on the right;
+  // below it the camera looks straight down at the same sea: open water, the surf zone, then a
+  // shoreline where each arriving swell runs up the sand and drains back. Lightened as a backdrop.
+  const OCEAN = COMMON + `
+    uniform float uScrollY; uniform float uShoreY; uniform float uS; uniform float uHeroH;
+    const float TAU = 6.2831853;
+    vec3 sunDir;
+    float crest(vec2 p, vec2 dir, float k, float speed){
+      float s = 0.5 + 0.5 * sin(dot(p, dir) * k + uTime * speed);
+      return pow(s, 2.4);
+    }
+    vec2 warp(vec2 p){ return p + 1.1 * vec2(noise(p * 0.12), noise(p * 0.12 + 9.3)); }
+    float swell(vec2 p){
+      vec2 q = warp(p);
+      return 0.32 * crest(q, normalize(vec2(0.16, 1.0)), 0.52, 1.05)
+           + 0.14 * crest(q, normalize(vec2(-0.55, 1.0)), 0.93, 1.45)
+           + 0.07 * crest(q, normalize(vec2(0.70, 1.0)), 1.70, 1.95);
+    }
+    float height(vec2 p, float detail){
+      return swell(p) + detail * (0.04 * fbm(p * 1.6 + vec2(uTime * 0.10, -uTime * 0.30))
+                                + 0.014 * noise(p * 6.0 + vec2(-uTime * 0.3, uTime * 0.9)));
+    }
+    float ridge(vec2 p){ return 1.0 - abs(noise(p) * 2.0 - 1.0); }
+    float lace(vec2 p){
+      vec2 w = p + 0.7 * vec2(fbm(p * 0.6 + uTime * 0.04), fbm(p * 0.6 + vec2(4.1, 1.7) - uTime * 0.04));
+      float r = 0.0, a = 0.55;
+      for (int i = 0; i < 4; i++) { r += a * pow(ridge(w), 3.0); w = mat2(1.6, 1.2, -1.2, 1.6) * w; a *= 0.5; }
+      return r;
+    }
+    vec3 whitewater(vec3 col, float L, float cover, float detail, float lit){
+      float foam = smoothstep(0.66 - 0.42 * cover, 0.82 - 0.34 * cover, L);
+      float halo = smoothstep(0.44 - 0.40 * cover, 0.66 - 0.40 * cover, L) * (1.0 - foam);
+      foam = mix(cover * 0.22, foam, detail);
+      halo = mix(cover * 0.30, halo, detail);
+      col += vec3(0.45, 0.80, 1.10) * halo * 0.55;
+      return mix(col, vec3(1.50, 1.62, 1.75) * lit, foam * 0.9);
+    }
 
-					</section>
+    /* ---- hero: sky, low sun, sea to the horizon ---- */
+    vec3 sky(vec3 rd){
+      float y = max(rd.y, 0.0);
+      vec3 c = mix(vec3(1.70, 1.48, 1.16), vec3(0.46, 0.98, 1.72), pow(y, 0.42));
+      float sd = max(dot(rd, sunDir), 0.0);
+      c += vec3(1.0, 0.78, 0.50) * pow(sd, 5.0) * 0.55;
+      c += vec3(1.0, 0.86, 0.66) * pow(sd, 48.0) * 0.9;
+      c += vec3(1.0, 0.95, 0.85) * smoothstep(0.99955, 0.99975, sd) * 6.0;
+      return c;
+    }
+    vec3 heroSky(vec2 uv, float aspect){
+      float hzY = -0.17;
+      vec2 sunUV = vec2(((aspect > 1.2 ? 0.76 : 0.70) - 0.5) * aspect, hzY + 0.16);
+      sunDir = normalize(vec3(sunUV.x / 1.6, (sunUV.y - hzY) / 1.6, 1.0));
+      vec3 rd = normalize(vec3(uv.x, max(uv.y - hzY, 0.0005), 1.6));
+      return pow(1.0 - exp(-sky(rd) * 1.15), vec3(0.95));
+    }
 
-				<!-- Footer -->
-					<section id="footer">
-						<div class="inner">
-							<h2 class="major">Get in touch</h2>
-							<p>Feel free to contact me on any platform</p>
-							<!--
-							<form method="post" action="#">
-								<div class="fields">
-									<div class="field">
-										<label for="name">Name</label>
-										<input type="text" name="name" id="name" />
-									</div>
-									<div class="field">
-										<label for="email">Email</label>
-										<input type="email" name="email" id="email" />
-									</div>
-									<div class="field">
-										<label for="message">Message</label>
-										<textarea name="message" id="message" rows="4"></textarea>
-									</div>
-								</div>
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" /></li>
-								</ul>
-							</form>
-							-->
-							<ul class="contact">
-								
-								<!-- <li class="icon solid fa-phone">(000) 000-0000</li> -->
-								<li class="icon solid fa-envelope"><a href="#">dakota@casabarnes.com</a></li>
-								<li class="icon brands fa-linkedin"><a href="https://www.linkedin.com/in/dakotabarnes">dakotabarnes</a></li>
-							</ul>
-							<ul class="copyright">
-								<li>&copy; Untitled Inc. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</section>
+    /* ---- below the hero: looking straight down ---- */
+    vec3 aerial(vec2 page){
+      vec2 p = vec2(page.x, uShoreY - page.y) / 90.0;
+      float t = uTime;
+      float shore = 0.55 * sin(p.x * 0.33 + 1.0) + 0.45 * noise(vec2(p.x * 0.45, 2.0)) - 0.2;
+      float d = p.y - shore;
+      // Swash driven by the swells: when a crest reaches the beach the water runs up the sand
+      // quickly, then drains back slowly. Bigger waves run further.
+      vec2 qs = warp(vec2(p.x, shore));
+      float ph = dot(qs, normalize(vec2(0.16, 1.0))) * 0.52 + t * 1.05 - TAU * 0.25;
+      float cyc = fract(ph / TAU), idx = floor(ph / TAU);
+      float size = 0.65 + 0.7 * noise(vec2(p.x * 0.18, ph / TAU * 0.35));
+      float up = cyc < 0.22 ? smoothstep(0.0, 0.22, cyc) : 1.0 - smoothstep(0.22, 0.95, cyc);
+      float runMax = 1.25 * size;
+      float run = mix(0.15, runMax, up);
+      // Sand: dry, darker where the last wave drained, a thin foam line at its highest reach.
+      float wet = smoothstep(-runMax - 0.35, -runMax + 0.1, d) * (0.55 + 0.45 * smoothstep(-runMax, -run, d));
+      float grain = hash(floor(page)) - 0.5;
+      vec3 sandCol = mix(vec3(0.925, 0.906, 0.871), vec3(0.78, 0.735, 0.655), wet * 0.8) + grain * 0.025;
+      float residue = (1.0 - smoothstep(0.0, 0.07, abs(d + runMax))) * smoothstep(0.35, 0.6, lace(p * vec2(2.0, 3.0) + 7.0));
+      sandCol = mix(sandCol, vec3(0.97, 0.975, 0.97), residue * 0.7);
+      float waterA = smoothstep(-run - 0.06, -run + 0.06, d);
+      if (waterA <= 0.0) return sandCol;
+      float e = 0.03;
+      float hx = height(p - vec2(e, 0.0), 1.0) - height(p + vec2(e, 0.0), 1.0);
+      float hz = height(p - vec2(0.0, e), 1.0) - height(p + vec2(0.0, e), 1.0);
+      vec3 n = normalize(vec3(hx, 2.0 * e, hz));
+      vec3 Ld = normalize(vec3(0.45, 0.8, 0.35));
+      float h = swell(p);
+      vec3 deep = vec3(0.17, 0.44, 0.63), mid = vec3(0.25, 0.57, 0.75), shallow = vec3(0.42, 0.76, 0.84), sheet = vec3(0.80, 0.84, 0.78);
+      vec3 body = mix(mid, deep, smoothstep(8.0, 30.0, d));
+      body = mix(shallow, body, smoothstep(1.0, 8.0, d));
+      body = mix(mix(sandCol, sheet, 0.55), body, smoothstep(-run, -run + 1.6, d));
+      body *= 0.82 + 0.30 * max(dot(n, Ld), 0.0);
+      body += vec3(0.10, 0.20, 0.22) * smoothstep(0.15, 0.45, h);
+      float spec = pow(max(dot(n, normalize(Ld + vec3(0.0, 1.0, 0.0))), 0.0), 260.0) * 0.6;
+      float L = lace(p * vec2(1.1, 1.6) + vec2(0.0, t * 0.35));
+      float patch = smoothstep(0.40, 0.75, noise(p * 0.07 + vec2(t * 0.015, -t * 0.03)));
+      float surf = 1.0 - smoothstep(3.0, 14.0, d);
+      float rush = smoothstep(0.0, 0.05, cyc) * (1.0 - smoothstep(0.05, 0.3, cyc)) * (1.0 - smoothstep(-run, 1.5, d));
+      float cover = clamp(smoothstep(0.14, 0.40, h) * 0.85 + patch * 0.45 + surf * 0.35 + rush * 0.6, 0.0, 1.0);
+      float foam = smoothstep(0.66 - 0.42 * cover, 0.82 - 0.34 * cover, L);
+      float halo = smoothstep(0.44 - 0.40 * cover, 0.66 - 0.40 * cover, L) * (1.0 - foam);
+      float edge = 1.0 - smoothstep(0.0, mix(0.22, 0.45, up), d + run);
+      foam = max(foam, edge * (0.55 + 0.45 * smoothstep(0.2, 0.55, L + 0.3)));
+      vec3 col = body + vec3(0.45, 0.70, 0.80) * halo * 0.35;
+      col = mix(col, vec3(1.0), foam * 0.92);
+      col += spec * vec3(1.0, 0.96, 0.88);
+      col = mix(col, vec3(0.965, 0.978, 0.985), 0.45);
+      return mix(sandCol, col, waterA);
+    }
 
-			</div>
+    void main(){
+      vec2 css = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uS;
+      vec2 page = vec2(css.x, css.y + uScrollY);
+      float vw = uRes.x / uS, aspect = vw / uHeroH;
+      float hzPage = uHeroH * 0.67;
+      vec2 uv = (vec2(page.x, uHeroH - page.y) - 0.5 * vec2(vw, uHeroH)) / uHeroH;
+      vec3 col;
+      if (page.y < hzPage + 1.5) col = heroSky(uv, aspect);
+      if (page.y > hzPage - 1.5) {
+        vec3 sea = aerial(page);
+        float below = page.y - hzPage;
+        // Haze at the horizon, and the sun's light path on the water beneath it.
+        vec3 haze = heroSky(vec2(uv.x, -0.1695), aspect);
+        sea = mix(sea, haze, exp(-max(below, 0.0) / 70.0) * 0.9);
+        float sunX = 0.5 * vw + (((aspect > 1.2 ? 0.76 : 0.70) - 0.5) * aspect) * uHeroH;
+        float path = exp(-abs(page.x - sunX) / (40.0 + 0.5 * below)) * exp(-below / 520.0);
+        float glint = smoothstep(0.58, 0.85, fbm(mat2(0.8, -0.6, 0.6, 0.8) * (page * vec2(0.03, 0.07)) + vec2(uTime * 0.4, -uTime * 0.9)));
+        sea += vec3(1.0, 0.95, 0.85) * path * (0.18 + 0.6 * glint);
+        float a = smoothstep(hzPage - 1.5, hzPage + 1.5, page.y);
+        col = page.y < hzPage + 1.5 ? mix(col, sea, a) : sea;
+      }
+      col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 255.0;
+      gl_FragColor = vec4(min(col, 1.0), 1.0);
+    }`;
+  const VERT = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }';
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+  const canvas = document.getElementById('sunsea');
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+  if (!gl) return;
+  const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return gl.getShaderParameter(x, gl.COMPILE_STATUS) ? x : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, OCEAN);
+  if (!vs || !fs) return;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = name => gl.getUniformLocation(prog, name);
+  const uRes = U('uRes'), uTime = U('uTime'), uScrollY = U('uScrollY'), uShoreY = U('uShoreY'), uS = U('uS'), uHeroH = U('uHeroH');
+  const beach = document.querySelector('.beach'), heroEl = document.getElementById('top');
+  const t0 = performance.now();
+  const draw = now => {
+    gl.uniform1f(uTime, reduce ? 12.0 : 12.0 + (now - t0) / 1000);
+    gl.uniform1f(uScrollY, scrollY);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const size = () => {
+    const s = Math.min(devicePixelRatio || 1, 2) * 0.6;
+    canvas.width = Math.max(1, Math.round(innerWidth * s)); canvas.height = Math.max(1, Math.round(innerHeight * s));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uS, canvas.width / innerWidth);
+    gl.uniform1f(uShoreY, beach.getBoundingClientRect().top + scrollY - 120);
+    gl.uniform1f(uHeroH, heroEl.getBoundingClientRect().height);
+    draw(performance.now());
+  };
+  addEventListener('resize', size);
+  new ResizeObserver(size).observe(document.body);
+  size();
+  if (reduce) {
+    let raf = 0;
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(now => { raf = 0; draw(now); }); }, { passive: true });
+  } else {
+    const loop = now => { draw(now); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+<script>
+/* ---------- Wave to waveform: a swell sharpened into a clock, like a comparator ---------- */
+(() => {
+  const cv = document.getElementById('pun'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(document.documentElement);
+  const seaCol = css.getPropertyValue('--water').trim(), sigCol = css.getPropertyValue('--trace').trim();
+  const smooth = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+  let w = 0, h = 0, phase = 0, visible = true, raf = 0, last = 0;
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const mid = h * 0.46, amp = Math.min(h * 0.26, 22), lam = Math.max(110, Math.min(170, w / 9));
+    const g = ctx.createLinearGradient(0, 0, w, 0);
+    g.addColorStop(0, seaCol); g.addColorStop(0.4, seaCol); g.addColorStop(0.82, sigCol); g.addColorStop(1, sigCol);
+    ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 1) {
+      const m = smooth(0.28, 0.82, x / w), k = 0.35 + 48 * m * m;
+      const a = 2 * Math.PI * x / lam - phase;
+      const s = Math.sin(a) + (1 - m) * (0.22 * Math.sin(2.13 * a + 1.3) + 0.12 * Math.sin(0.47 * a + 0.4));
+      const y = mid - amp * Math.tanh(k * s) / Math.tanh(k);
+      x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+  }
+  function size() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  function loop(now) {
+    raf = 0;
+    if (!visible) return;
+    if (last) phase += Math.min(now - last, 50) / 1000 * 0.9;
+    last = now; draw();
+    raf = requestAnimationFrame(loop);
+  }
+  new ResizeObserver(size).observe(cv);
+  size();
+  if (!reduce) new IntersectionObserver(([en]) => { visible = en.isIntersecting; last = 0; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
+})();
 
-	</body>
+/* ---------- Waveform viewer ---------- */
+(() => {
+  const M = (y, m) => (y - 2020) * 12 + (m - 1);
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const fmt = k => MON[((k % 12) + 12) % 12] + ' ' + (2020 + Math.floor(k / 12));
+  const T_END = M(2027, 1);
+  const NOW = M(2026, 12);
+  const RH = 28, RULER = 30, SL = 3;
+
+  const MORSE = { K: '-.-', O: '---', '6': '-....', I: '..', X: '-..-', J: '.---' };
+  const morseSeq = word => {
+    const seq = [];
+    [...word].forEach((ch, ci) => {
+      if (ci) seq.push([0, 3]);
+      [...MORSE[ch]].forEach((s, si) => { if (si) seq.push([0, 1]); seq.push([1, s === '.' ? 1 : 3]); });
+    });
+    return seq;
+  };
+  const CALL = morseSeq('KO6IXJ');
+  function morsePath(x0, x1, hi, lo, u, repeat) {
+    let d = '', px = x0;
+    do {
+      for (const [on, len] of CALL) {
+        const w = len * u;
+        if (on && px < x1) d += ` H${px.toFixed(1)} V${hi} H${Math.min(px + w, x1).toFixed(1)} V${lo}`;
+        px += w;
+        if (px >= x1) break;
+      }
+      px += 7 * u;
+    } while (repeat && px < x1);
+    return { d, end: px - 7 * u };
+  }
+
+  const ITEMS = {
+    chipagents: { org: 'ChipAgents', role: 'Researcher', when: '2026 – now', body: 'Building AI agents for timing closure, and training ML surrogate models that give fast power feedback.' },
+    bsc: { org: 'Barcelona Supercomputing Center', role: 'Research Engineer', when: 'Sep – Dec 2025', body: 'Built poRTLe and an agent for NVIDIA’s CVDP Verilog benchmark.' },
+    ga: { org: 'General Atomics', role: 'Avionics Software Intern', when: 'Jun – Aug 2025', body: 'Production flight software and an automated LabVIEW test suite.' },
+    seek: { org: 'Seek Thermal', role: 'Software Engineering Intern', when: 'May 2023 – Jun 2025', body: 'Automated test and grading tools for thermal sensors.' },
+    shiphawk: { org: 'ShipHawk', role: 'Technical Support Intern', when: 'May – Aug 2023', body: '' },
+    nlp: { org: 'UCSB NLP Group', role: 'Student Researcher', when: 'Dec 2024 – Jun 2026', body: 'Self-improving multi-agent systems, starting with Catan.' },
+    oakley: { org: 'Oakley Lab, UCSB', role: 'Systems Engineer', when: 'Apr – Dec 2024', body: 'SMALLE, an underwater camera for bioluminescent ostracods.' },
+    mazer: { org: 'Mazer Lab, UCSB', role: 'Research Assistant', when: 'Mar – Jun 2024', body: 'ML to extract phenology data from specimen images.' },
+    hs: { org: 'Poway High School', role: 'Engineering Academy', when: '2017 – 2021', body: '' },
+    bs: { org: 'UC Santa Barbara', role: 'B.S. Computer Engineering', when: '2021 – 2025', body: '' },
+    ms: { org: 'UC Santa Barbara', role: 'M.S. Computer Engineering', when: '2025 – 2026', body: '' },
+    aquatics: { org: 'UCSB Aquatics', role: 'Lifeguard, swim instructor', when: 'Nov 2021 – Jun 2023', body: '' },
+    soccer: { org: 'North County Soccer Park', role: 'Head soccer coach', when: 'Mar 2020 – Jun 2021', body: '' },
+  };
+  const EVENTS = [
+    { t: M(2025, 3), name: 'Harold Frank Scholarship', by: 'UCSB Technology Management', short: 'scholarship' },
+    { t: M(2025, 4), name: 'Technology Management Certificate', by: 'UCSB', short: 'TMP cert' },
+    { t: M(2025, 5), name: 'Expedition Aya 2025, Bronze', by: 'Cohere Labs', short: 'Aya bronze' },
+    { t: M(2025, 6), name: 'Honors Scholar', by: 'UCSB College of Engineering', short: 'honors' },
+  ];
+  const ROWS = [
+    { kind: 'clk', id: 'clk', name: 'clk_year' },
+    { kind: 'bus', id: 'focus', name: 'focus', segs: [
+      { s: M(2020, 1), e: M(2021, 7), v: 'robotics', alt: 'robo' },
+      { s: M(2021, 7), e: M(2024, 3), v: 'embedded', alt: 'emb' },
+      { s: M(2024, 3), e: M(2024, 12), v: 'embedded + ML', alt: 'emb+ML' },
+      { s: M(2024, 12), e: M(2025, 9), v: 'LLM agents', alt: 'LLM' },
+      { s: M(2025, 9), e: NOW, v: 'chip design agents', alt: 'chip design' },
+    ] },
+    { kind: 'group', id: 'work', name: 'work/' },
+    { kind: 'bit', id: 'chipagents', g: 'work', name: 'chipagents', short: 'ChipAgents', s: M(2026, 1), e: NOW },
+    { kind: 'bit', id: 'bsc', g: 'work', name: 'barcelona_supercomputing_center', short: 'BSC', wrap: true, s: M(2025, 9), e: M(2026, 1) },
+    { kind: 'bit', id: 'ga', g: 'work', name: 'general_atomics', short: 'GA', s: M(2025, 6), e: M(2025, 9) },
+    { kind: 'bit', id: 'seek', g: 'work', name: 'seek_thermal', short: 'Seek Thermal', s: M(2023, 5), e: M(2025, 7) },
+    { kind: 'bit', id: 'shiphawk', g: 'work', name: 'shiphawk', short: 'ShipHawk', s: M(2023, 5), e: M(2023, 9) },
+    { kind: 'group', id: 'research', name: 'research/' },
+    { kind: 'bit', id: 'nlp', g: 'research', name: 'nlp_lab', short: 'NLP Group', s: M(2024, 12), e: M(2026, 7) },
+    { kind: 'bit', id: 'oakley', g: 'research', name: 'oakley_lab', short: 'Oakley', s: M(2024, 4), e: M(2025, 1) },
+    { kind: 'bit', id: 'mazer', g: 'research', name: 'mazer_lab', short: 'Mazer', s: M(2024, 3), e: M(2024, 7) },
+    { kind: 'bus', id: 'school', name: 'school', segs: [
+      { s: M(2020, 1), e: M(2021, 7), v: 'Poway HS', alt: 'HS', item: 'hs' },
+      { s: M(2021, 7), e: M(2025, 7), v: 'UCSB B.S.', alt: 'B.S.', item: 'bs' },
+      { s: M(2025, 7), e: M(2026, 7), v: 'UCSB M.S.', alt: 'M.S.', item: 'ms' },
+    ] },
+    { kind: 'group', id: 'other', name: 'odd_jobs/' },
+    { kind: 'bit', id: 'aquatics', g: 'other', name: 'ucsb_aquatics', short: 'Aquatics', s: M(2021, 11), e: M(2023, 7) },
+    { kind: 'bit', id: 'soccer', g: 'other', name: 'soccer_coach', short: 'Coach', s: M(2020, 3), e: M(2021, 7) },
+    { kind: 'event', id: 'awards', name: 'awards' },
+  ];
+  const GROUP_ORDER = { work: 0, research: 1, school: 2, other: 3, awards: 4 };
+
+  const $ = id => document.getElementById(id);
+  const namesEl = $('names'), wavesEl = $('waves'), viewer = $('viewer');
+  const collapsed = { other: true };
+  let ppm = 11, fitMode = true, cursor = NOW - 0.5, selected = 'chipagents', runTimer = null;
+
+  const x = t => +(t * ppm).toFixed(2);
+  const visible = () => ROWS.filter(r => !(r.g && collapsed[r.g]));
+  const bitVal = (r, k) => (k >= r.s && k < r.e ? 1 : 0);
+  const busSeg = (r, k) => r.segs.find(s => k >= s.s && k < s.e);
+  const groupCount = (id, k) => ROWS.filter(r => r.g === id && bitVal(r, k)).length;
+  const eventsAt = k => EVENTS.filter(e => e.t === k);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fits = (txt, px) => txt.length * 6.4 + 12 <= px;
+  const isSel = r => r.id === selected;
+
+  function valueOf(r, k) {
+    switch (r.kind) {
+      case 'clk': return (k % 12) < 6 ? '1' : '0';
+      case 'bit': return bitVal(r, k) ? (r.morse ? 'KO6IXJ' : '1') : '0';
+      case 'bus': { const s = busSeg(r, k); return s ? (s.v.length > 10 ? s.alt : s.v) : 'Z'; }
+      case 'group': return String(groupCount(r.id, k));
+      case 'event': { const ev = eventsAt(k); return ev.length ? ev[0].short : '0'; }
+    }
+  }
+  const isHigh = (r, k) => !['0', 'Z'].includes(valueOf(r, k));
+  function edgesOf(r) {
+    if (r.kind === 'bit') return [r.s, r.e];
+    if (r.kind === 'bus') return r.segs.flatMap(s => [s.s, s.e]);
+    if (r.kind === 'event') return EVENTS.flatMap(e => [e.t, e.t + 1]);
+    if (r.kind === 'group') return ROWS.filter(c => c.g === r.id).flatMap(edgesOf);
+    if (r.kind === 'clk') { const a = []; for (let t = 6; t < NOW; t += 6) a.push(t); return a; }
+    return [];
+  }
+
+  function runs(fn) {
+    const out = []; let start = 0, cur = fn(0);
+    for (let k = 1; k <= NOW; k++) {
+      const v = k < NOW ? fn(k) : Symbol();
+      if (v !== cur) { out.push({ s: start, e: k, v: cur }); start = k; cur = v; }
+    }
+    return out;
+  }
+  function busShapes(segs, y, sel) {
+    const hi = y + 7, lo = y + RH - 7, mid = y + RH / 2, sc = sel ? ' sel' : '';
+    let g = '';
+    for (const s of segs) {
+      const xs = x(s.s), xe = x(s.e), w = xe - xs;
+      if (s.v === null) { g += `<path class="z" d="M${xs} ${mid} H${xe}"/>`; continue; }
+      const sl = Math.min(SL, w / 2);
+      const lEdge = s.s === 0 ? `M${xs} ${hi}` : `M${xs} ${mid} L${xs + sl} ${hi}`;
+      const lBack = s.s === 0 ? `L${xs} ${lo} Z` : `L${xs + sl} ${lo} Z`;
+      const rEdge = s.e === NOW ? `L${xe} ${hi} L${xe} ${lo}` : `L${xe - sl} ${hi} L${xe} ${mid} L${xe - sl} ${lo}`;
+      const d = `${lEdge} ${rEdge} ${lBack}`;
+      g += `<path class="hf${sc}" d="${d}"/><path class="w${sc}" d="${d}"/>`;
+      const lab = fits(s.v, w) ? s.v : (s.alt && fits(s.alt, w) ? s.alt : '');
+      if (lab) g += `<text class="lbl${sc}" x="${xs + sl + 5}" y="${mid + 3.5}">${esc(lab)}</text>`;
+    }
+    return g;
+  }
+  function drawRow(r, y) {
+    const hi = y + 7, lo = y + RH - 7, xn = x(NOW), sel = isSel(r), sc = sel ? ' sel' : '';
+    if (r.kind === 'clk') {
+      let d = `M0 ${hi}`;
+      for (let t = 6; t < NOW; t += 6) d += ` H${x(t)} V${(t % 12) < 6 ? hi : lo}`;
+      return `<path class="w faint${sc}" d="${d} H${xn}"/>`;
+    }
+    if (r.kind === 'bit') {
+      const xs = x(r.s), ends = r.e < NOW, xe = ends ? x(r.e) : xn;
+      if (r.morse) {
+        const m = morsePath(xs + 2, xe, hi, lo, Math.max(1.6, Math.min(ppm / 5, 3)), true);
+        return `<path class="w${sc}" d="M0 ${lo}${m.d} H${xn}"/>`;
+      }
+      let d = `M0 ${lo} H${xs} L${xs + SL} ${hi} H${xe}`;
+      if (ends) d += ` L${xe + SL} ${lo} H${xn}`;
+      const f = `M${xs} ${lo} L${xs + SL} ${hi} H${xe} L${ends ? xe + SL : xe} ${lo} Z`;
+      let g = `<path class="hf${sc}" d="${f}"/><path class="w${sc}" d="${d}"/>`;
+      if (fits(r.short, xe - xs)) g += `<text class="lbl${sc}" x="${xs + SL + 5}" y="${y + RH / 2 + 3.5}">${esc(r.short)}</text>`;
+      else if (r.outside && fits(r.short, xs - 8)) g += `<text class="lbl${sc}" x="${xs - 6}" y="${y + RH / 2 + 3.5}" text-anchor="end">${esc(r.short)}</text>`;
+      return g;
+    }
+    if (r.kind === 'bus') {
+      const segs = runs(k => { const s = busSeg(r, k); return s ? s.v : null; })
+        .map(run => ({ ...run, alt: (r.segs.find(s => s.v === run.v) || {}).alt }));
+      return busShapes(segs, y, sel);
+    }
+    if (r.kind === 'group') {
+      return busShapes(runs(k => groupCount(r.id, k)).map(s => ({ ...s, v: s.v === 0 ? null : String(s.v) })), y, sel);
+    }
+    if (r.kind === 'event') {
+      let g = `<path class="w faint" d="M0 ${lo} H${xn}"/>`;
+      for (const e of EVENTS) {
+        const cx = x(e.t + 0.5);
+        g += `<g><title>${esc(fmt(e.t) + ': ' + e.name)}</title><path class="w${sc}" d="M${cx} ${lo} V${hi + 4}"/><circle class="dot${sc}" cx="${cx}" cy="${hi + 2}" r="2.6"/></g>`;
+      }
+      return g;
+    }
+    return '';
+  }
+
+  function render() {
+    const rows = visible();
+    const W = Math.ceil(x(T_END)), H = RULER + rows.length * RH;
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Career waveforms from 2020 to 2026">`;
+    s += `<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="5"/></pattern></defs>`;
+    rows.forEach((r, i) => { if (r.id === selected) s += `<rect class="rowsel" x="0" y="${RULER + i * RH}" width="${W}" height="${RH}"/>`; });
+    s += `<rect class="future" x="${x(NOW)}" y="${RULER}" width="${W - x(NOW)}" height="${H - RULER}"/>`;
+    s += `<line class="ruler-line" x1="0" x2="${W}" y1="${RULER - 0.5}" y2="${RULER - 0.5}"/>`;
+    for (let t = 0; t <= T_END; t += 3) {
+      const xx = x(t) + 0.5;
+      if (t % 12 === 0) {
+        s += `<line class="grid" x1="${xx}" x2="${xx}" y1="${RULER}" y2="${H}"/><line class="tick" x1="${xx}" x2="${xx}" y1="${RULER - 8}" y2="${RULER}"/>`;
+        if (t < T_END) s += `<text class="yr" x="${xx + 5}" y="${RULER - 11}">${2020 + t / 12}</text>`;
+      } else if (ppm >= 7) {
+        s += `<line class="tick minor" x1="${xx}" x2="${xx}" y1="${RULER - 4}" y2="${RULER}"/>`;
+      }
+    }
+    rows.forEach((r, i) => { s += drawRow(r, RULER + i * RH); });
+    s += `<line class="now" x1="${x(NOW)}" x2="${x(NOW)}" y1="${RULER}" y2="${H}"/>`;
+    s += `<line class="cur-line" id="curline" y1="${RULER - 2}" y2="${H}"/><rect class="cur-tag" id="curtag" y="5" height="17" rx="8.5"/><text class="cur-txt" id="curtxt" y="17"></text>`;
+    s += `</svg>`;
+    wavesEl.innerHTML = s;
+
+    namesEl.innerHTML = `<div class="head"><span class="label">signal</span><span class="label vh">value</span></div>` + rows.map(r => {
+      const cls = ['row', r.g ? 'child' : '', r.kind === 'group' ? 'group' : '', r.kind === 'group' && collapsed[r.id] ? 'collapsed' : '', r.id === selected ? 'selected' : ''].join(' ');
+      const lead = r.kind === 'group' ? `<span class="caret">▾</span>` : '';
+      const tip = r.kind === 'group' ? 'Expand or collapse' : 'Follow this signal';
+      return `<div class="${cls}" data-id="${r.id}" title="${tip}"><span class="nm${r.wrap ? ' wrap' : ''}">${lead}${r.wrap ? esc(r.name).replace(/_/g, '_<wbr>') : esc(r.name)}</span><span class="val" data-v="${r.id}"></span></div>`;
+    }).join('');
+    update();
+  }
+
+  function update() {
+    const k = Math.floor(cursor), cx = x(cursor);
+    const line = $('curline'), tag = $('curtag'), txt = $('curtxt');
+    if (line) {
+      line.setAttribute('x1', cx); line.setAttribute('x2', cx);
+      const label = fmt(k), tw = label.length * 6.5 + 16;
+      const tx = Math.min(Math.max(cx - tw / 2, 1), x(T_END) - tw - 1);
+      tag.setAttribute('x', tx); tag.setAttribute('width', tw);
+      txt.setAttribute('x', tx + 8); txt.textContent = label;
+    }
+    for (const el of namesEl.querySelectorAll('.val')) {
+      const r = ROWS.find(rr => rr.id === el.dataset.v);
+      el.textContent = valueOf(r, k);
+      el.classList.toggle('hi', isHigh(r, k));
+    }
+    $('month').textContent = fmt(k);
+    const f = busSeg(ROWS[1], k);
+    $('focus').innerHTML = f ? `focus = <b>${esc(f.v)}</b>` : '';
+
+    const active = [];
+    for (const r of ROWS) {
+      if (r.kind === 'bit' && bitVal(r, k)) active.push({ id: r.id, grp: r.g, sig: r.g + '/' + r.name, it: ITEMS[r.id] });
+      if (r.kind === 'bus' && r.id === 'school') { const s = busSeg(r, k); if (s) active.push({ id: 'school', grp: 'school', sig: 'school', it: ITEMS[s.item] }); }
+    }
+    for (const e of eventsAt(k)) active.push({ id: 'awards', grp: 'awards', sig: 'awards', it: { org: e.name, role: e.by, when: fmt(e.t), body: '' } });
+    active.sort((a, b) => GROUP_ORDER[a.grp] - GROUP_ORDER[b.grp]);
+    $('active').innerHTML = active.map(a => `
+      <li class="${a.id === selected ? 'sel' : ''}">
+        <span class="sig">${esc(a.sig)}</span>
+        <div class="what"><strong>${esc(a.it.org)}</strong> <span>· ${esc(a.it.role)}</span>${a.it.body ? `<p>${esc(a.it.body)}</p>` : ''}</div>
+        <span class="dates">${esc(a.it.when)}</span>
+      </li>`).join('');
+  }
+
+  function setCursor(t, follow = true) {
+    cursor = Math.min(Math.max(Math.floor(t), 0), NOW - 1) + 0.5;
+    update();
+    if (follow) {
+      const cx = x(cursor), L = wavesEl.scrollLeft, Wd = wavesEl.clientWidth;
+      if (cx < L + 24) wavesEl.scrollLeft = cx - 24;
+      else if (cx > L + Wd - 24) wavesEl.scrollLeft = cx - Wd + 24;
+    }
+  }
+  function jumpEdge(dir) {
+    const src = selected ? [ROWS.find(r => r.id === selected)] : ROWS.filter(r => r.kind !== 'clk' && r.kind !== 'group');
+    const edges = [...new Set(src.flatMap(edgesOf))].filter(e => e > 0 && e < NOW).sort((a, b) => a - b);
+    const k = Math.floor(cursor);
+    const target = dir > 0 ? edges.find(e => e > k) : [...edges].reverse().find(e => e < k);
+    if (target !== undefined) setCursor(target);
+  }
+  const fitPpm = () => Math.max((wavesEl.clientWidth - 2) / T_END, 2);
+  function zoomTo(p, fit = false) {
+    const anchor = x(cursor) - wavesEl.scrollLeft;
+    ppm = Math.min(Math.max(p, fitPpm()), 60);
+    fitMode = fit;
+    render();
+    wavesEl.scrollLeft = x(cursor) - anchor;
+  }
+  function stopRun() {
+    if (!runTimer) return;
+    clearInterval(runTimer); runTimer = null;
+    $('run').textContent = '▶ play'; $('run').setAttribute('aria-pressed', 'false');
+  }
+  function startRun() {
+    let k = cursor >= NOW - 1 ? 0 : Math.floor(cursor);
+    $('run').textContent = '■ stop'; $('run').setAttribute('aria-pressed', 'true');
+    setCursor(k);
+    runTimer = setInterval(() => {
+      k += 1;
+      if (k >= NOW) { setCursor(NOW - 1); stopRun(); return; }
+      setCursor(k);
+    }, 120);
+  }
+
+  namesEl.addEventListener('click', e => {
+    const row = e.target.closest('.row'); if (!row) return;
+    const r = ROWS.find(rr => rr.id === row.dataset.id);
+    if (r.kind === 'group') collapsed[r.id] = !collapsed[r.id];
+    else selected = selected === r.id ? null : r.id;
+    render();
+  });
+  let dragging = false, moved = false;
+  const tAt = e => (e.clientX - wavesEl.querySelector('svg').getBoundingClientRect().left) / ppm;
+  wavesEl.addEventListener('pointerdown', e => {
+    stopRun(); moved = false;
+    if (e.pointerType === 'mouse' && e.button === 0) { dragging = true; wavesEl.setPointerCapture(e.pointerId); setCursor(tAt(e), false); }
+  });
+  wavesEl.addEventListener('pointermove', e => { if (dragging) { moved = true; setCursor(tAt(e), false); } });
+  wavesEl.addEventListener('pointerup', () => { dragging = false; });
+  wavesEl.addEventListener('click', e => {
+    setCursor(tAt(e), false);
+    if (moved) return;
+    const i = Math.floor((e.clientY - wavesEl.querySelector('svg').getBoundingClientRect().top - RULER) / RH);
+    const r = visible()[i];
+    if (r && r.kind !== 'group' && r.id !== selected) { selected = r.id; render(); }
+  });
+  viewer.addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight', 'Escape'].includes(e.key)) return;
+    e.preventDefault(); stopRun();
+    if (e.key === 'Escape') { selected = null; render(); return; }
+    const dir = e.key === 'ArrowRight' ? 1 : -1;
+    if (e.shiftKey) setCursor(cursor + dir); else jumpEdge(dir);
+  });
+  $('prev').addEventListener('click', () => { stopRun(); jumpEdge(-1); });
+  $('next').addEventListener('click', () => { stopRun(); jumpEdge(1); });
+  $('zin').addEventListener('click', () => zoomTo(ppm * 1.5));
+  $('zout').addEventListener('click', () => zoomTo(ppm / 1.5));
+  $('zfit').addEventListener('click', () => zoomTo(fitPpm(), true));
+  $('run').addEventListener('click', () => (runTimer ? stopRun() : startRun()));
+  new ResizeObserver(() => {
+    if (fitMode) { const p = fitPpm(); if (Math.abs(p - ppm) > 0.05) { ppm = p; render(); } }
+  }).observe(wavesEl);
+  const f0 = fitPpm();
+  if (f0 >= 8) { ppm = f0; fitMode = true; } else { ppm = 10; fitMode = false; }
+  render();
+  wavesEl.scrollLeft = wavesEl.scrollWidth;
+
+  /* footer signature */
+  const U = 3.2, svg = $('morse');
+  const m = morsePath(0, 10000, 3, 19, U, false);
+  const w = Math.ceil(m.end) + 2;
+  svg.setAttribute('width', w); svg.setAttribute('viewBox', `0 0 ${w} 22`);
+  svg.innerHTML = `<path d="M0 19${m.d} H${w}"/>`;
+})();
+</script>
+</body>
 </html>
