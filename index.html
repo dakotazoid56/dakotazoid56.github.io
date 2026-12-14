@@ -107,6 +107,7 @@
   .viewer { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(16, 36, 43, 0.04); }
   .vbody { display: flex; min-width: 0; }
   .names { flex: 0 0 232px; border-right: 1px solid var(--rule); font: 400 12px var(--font-mono); }
+  .viewer.no-names .names { display: none; }
   .names .head, .names .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; }
   .names .head { height: 30px; border-bottom: 1px solid var(--rule); }
   .names .row { height: 28px; cursor: pointer; user-select: none; color: var(--ink-2); }
@@ -265,6 +266,8 @@
         <h2>Timeline</h2>
         <div class="ctl" role="toolbar" aria-label="Waveform controls">
           <span class="label" style="margin-right:10px">dakota_barnes.vcd</span>
+          <button id="sigs" type="button" aria-pressed="true" title="Show or hide signal names">signals</button>
+          <span class="div"></span>
           <button id="run" type="button" aria-pressed="false">▶ play</button>
           <span class="div"></span>
           <button id="prev" type="button" title="Previous change (←)" aria-label="Previous change">⇤</button>
@@ -767,6 +770,11 @@
 
   const $ = id => document.getElementById(id);
   const namesEl = $('names'), wavesEl = $('waves'), viewer = $('viewer');
+  // Hide the signal-name column to give the waveform the full width (handy on phones).
+  $('sigs').addEventListener('click', () => {
+    const hidden = viewer.classList.toggle('no-names');
+    $('sigs').setAttribute('aria-pressed', String(!hidden));
+  });
   const collapsed = { other: true };
   let ppm = 11, fitMode = true, cursor = NOW - 0.5, selected = 'chipagents', runTimer = null;
 
